@@ -16,6 +16,7 @@
 import importlib
 import importlib.metadata
 import logging
+import os
 from typing import Any
 
 from draccus.choice_types import ChoiceRegistry
@@ -71,13 +72,17 @@ def is_package_available(
 
 def get_safe_default_video_backend():
     logger = logging.getLogger(__name__)
+    # Allow platforms (e.g. Jetson) to force pyav when torchcodec wheels fail at runtime.
+    forced = os.environ.get("LEROBOT_VIDEO_BACKEND", "").strip().lower()
+    if forced in ("pyav", "torchcodec", "video_reader"):
+        return forced
     if importlib.util.find_spec("torchcodec"):
         return "torchcodec"
     else:
         logger.warning(
             "'torchcodec' is not available in your platform, falling back to 'pyav' as a default decoder"
         )
-        return "pyav"
+    return "pyav"
 
 
 _require_package_cache: dict[str, bool] = {}
