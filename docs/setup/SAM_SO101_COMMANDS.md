@@ -1,9 +1,12 @@
 # SAM SO-101 — copy-paste commands (Jetson Orin)
 
+**Daily setup:** see [`DAILY_START.md`](DAILY_START.md) first.
+
 Always start with:
 
 ```bash
 cd ~/Documents/Github/lerobot
+git checkout jetson-so101
 source scripts/jetson/activate_lerobot.sh
 ```
 

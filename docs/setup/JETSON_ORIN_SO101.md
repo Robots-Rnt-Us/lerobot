@@ -18,8 +18,12 @@ Replicable setup for **teleop, ACT data collection, and training** on this Jetso
 
 ## 0. Quick start (already installed on this machine)
 
+Daily cheat sheet: [`DAILY_START.md`](DAILY_START.md)  
+Robot copy-paste commands: [`SAM_SO101_COMMANDS.md`](SAM_SO101_COMMANDS.md)
+
 ```bash
 cd ~/Documents/Github/lerobot
+git checkout jetson-so101
 source scripts/jetson/activate_lerobot.sh
 ```
 
@@ -411,13 +415,12 @@ lerobot-record \
 
 ## 14. Daily checklist
 
+See [`DAILY_START.md`](DAILY_START.md) for git + shell startup. Short version:
+
 ```bash
 cd ~/Documents/Github/lerobot
+git checkout jetson-so101
 source scripts/jetson/activate_lerobot.sh
-# practice: teleop without cameras
-# collect:  lerobot-record … push_to_hub=false display_data=false
-# check:    grep total_episodes datasets/.../meta/info.json
-# view:     lerobot-dataset-viz ...
 ```
 
 ---
@@ -426,6 +429,7 @@ source scripts/jetson/activate_lerobot.sh
 
 | Path | Purpose |
 |------|---------|
+| `docs/setup/DAILY_START.md` | **Start here** — daily git + activate |
 | `docs/setup/JETSON_ORIN_SO101.md` | This guide |
 | `docs/setup/SAM_SO101_COMMANDS.md` | Copy-paste commands for this lab |
 | `scripts/jetson/activate_lerobot.sh` | Env activation |
