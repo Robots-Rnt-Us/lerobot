@@ -12,5 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from .camera_realsense import RealSenseCamera
 from .configuration_realsense import RealSenseCameraConfig
+
+__all__ = ["RealSenseCamera", "RealSenseCameraConfig"]
+
+
+def __getattr__(name: str):
+    if name == "RealSenseCamera":
+        from .camera_realsense import RealSenseCamera
+
+        return RealSenseCamera
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

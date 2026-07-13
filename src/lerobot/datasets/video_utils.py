@@ -16,6 +16,7 @@
 import glob
 import importlib
 import logging
+import os
 import shutil
 import tempfile
 import warnings
@@ -34,13 +35,16 @@ from PIL import Image
 
 
 def get_safe_default_codec():
+    # Allow platforms (e.g. Jetson) to force pyav when torchcodec wheels fail at runtime.
+    forced = os.environ.get("LEROBOT_VIDEO_BACKEND", "").strip().lower()
+    if forced in ("pyav", "torchcodec", "video_reader"):
+        return forced
     if importlib.util.find_spec("torchcodec"):
         return "torchcodec"
-    else:
-        logging.warning(
-            "'torchcodec' is not available in your platform, falling back to 'pyav' as a default decoder"
-        )
-        return "pyav"
+    logging.warning(
+        "'torchcodec' is not available in your platform, falling back to 'pyav' as a default decoder"
+    )
+    return "pyav"
 
 
 def decode_video_frames(
